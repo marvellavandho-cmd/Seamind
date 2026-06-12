@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeaMind - Mental Health Pelaut</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="navbar">
+  <div class="logo">
+    <img src="logo-seamind.png" alt="Logo SeaMind">
+    <span>SeaMind</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Beranda</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#mood">Mood Tracker</a></li>
+    <li><a href="#habit">Habit Tracker</a></li>
+    <li><a href="#support">Bantuan</a></li>
+  </ul>
+</nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="greeting" id="greetingText">Selamat datang, Pelaut!</p>
+
+      <h1>Mental Health Support untuk Pelaut</h1>
+
+      <p>
+        SeaMind membantu pelaut menjaga kesehatan mental selama berlayar,
+        mencatat mood harian, membangun kebiasaan sehat, dan mengelola stres
+        di atas kapal.
+      </p>
+
+      <a href="#mood" class="btn">Mulai Cek Mood</a>
+    </div>
+
+    <div class="hero-card">
+      <h3>Hari Ini</h3>
+      <p id="todayDate"></p>
+      <p class="quote" id="dailyQuote"></p>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="section about">
+      <h2>Mengapa Mental Health Penting untuk Pelaut?</h2>
+      <p>
+        Pelaut sering menghadapi tekanan kerja, jadwal panjang, jauh dari keluarga,
+        ruang gerak terbatas, dan rasa kesepian. Karena itu, menjaga kondisi mental
+        sama pentingnya dengan menjaga kondisi fisik.
+      </p>
+    </section>
+
+    <section id="tips" class="section">
+      <h2>Tips & Trik Menjaga Mental Health</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Atur Rutinitas</h3>
+          <p>Buat jadwal tidur, makan, kerja, dan istirahat agar tubuh lebih stabil.</p>
+        </div>
+
+        <div class="card">
+          <h3>Jaga Komunikasi</h3>
+          <p>Hubungi keluarga atau teman saat ada kesempatan, walaupun hanya sebentar.</p>
+        </div>
+
+        <div class="card">
+          <h3>Latihan Pernapasan</h3>
+          <p>Tarik napas 4 detik, tahan 4 detik, lalu buang perlahan selama 6 detik.</p>
+        </div>
+
+        <div class="card">
+          <h3>Menulis Jurnal</h3>
+          <p>Catat perasaan harian untuk mengenali penyebab stres dan emosi.</p>
+        </div>
+
+        <div class="card">
+          <h3>Olahraga Ringan</h3>
+          <p>Lakukan stretching, jalan kecil, atau gerakan ringan di waktu luang.</p>
+        </div>
+
+        <div class="card">
+          <h3>Ambil Waktu Tenang</h3>
+          <p>Jika ada konflik, tenangkan diri dulu sebelum berbicara atau mengambil keputusan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mood" class="section tracker-section">
+      <h2>Daily Mood Tracker</h2>
+
+      <div class="tracker-box">
+        <p class="question">Bagaimana perasaanmu hari ini?</p>
+
+        <div class="mood-options">
+          <button onclick="chooseMood('Sangat Baik', '😄')">😄</button>
+          <button onclick="chooseMood('Baik', '🙂')">🙂</button>
+          <button onclick="chooseMood('Biasa Saja', '😐')">😐</button>
+          <button onclick="chooseMood('Lelah', '😔')">😔</button>
+          <button onclick="chooseMood('Stres', '😣')">😣</button>
+        </div>
+
+        <p id="selectedMood">Mood belum dipilih.</p>
+
+        <label for="moodNote">Catatan hari ini:</label>
+        <textarea id="moodNote" placeholder="Contoh: Hari ini cukup melelahkan karena shift panjang, tapi masih bisa istirahat sebentar."></textarea>
+
+        <button class="btn save-btn" onclick="saveMood()">Simpan Mood</button>
+
+        <div class="result-box">
+          <h3>Catatan Mood Terakhir</h3>
+          <p id="moodResult">Belum ada catatan mood.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="habit" class="section tracker-section">
+      <h2>Habit Tracker</h2>
+
+      <div class="tracker-box">
+        <p class="question">Kebiasaan sehat yang sudah dilakukan hari ini:</p>
+
+        <div class="habit-list">
+          <label><input type="checkbox" class="habit" value="Tidur cukup"> Tidur cukup</label>
+          <label><input type="checkbox" class="habit" value="Minum air cukup"> Minum air cukup</label>
+          <label><input type="checkbox" class="habit" value="Olahraga ringan"> Olahraga ringan</label>
+          <label><input type="checkbox" class="habit" value="Menghubungi keluarga atau teman"> Menghubungi keluarga atau teman</label>
+          <label><input type="checkbox" class="habit" value="Menulis jurnal"> Menulis jurnal</label>
+          <label><input type="checkbox" class="habit" value="Istirahat dari layar"> Istirahat dari layar</label>
+        </div>
+
+        <button class="btn save-btn" onclick="saveHabit()">Simpan Habit</button>
+
+        <div class="result-box">
+          <h3>Habit Hari Ini</h3>
+          <p id="habitResult">Belum ada habit yang disimpan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section breathing">
+      <h2>Latihan Pernapasan Cepat</h2>
+
+      <div class="breathing-box">
+        <div class="circle" id="breathingCircle">Mulai</div>
+
+        <p id="breathingText">Tekan tombol untuk mulai latihan pernapasan.</p>
+
+        <button class="btn" onclick="startBreathing()">Mulai Latihan</button>
+      </div>
+    </section>
+
+    <section id="support" class="section support">
+      <h2>Bantuan & Dukungan</h2>
+
+      <p>
+        Jika tekanan mental terasa berat, jangan dipendam sendiri. Bicarakan dengan
+        rekan kerja yang dipercaya, atasan, petugas medis kapal, keluarga, atau layanan
+        kesehatan saat berada di pelabuhan.
+      </p>
+
+      <div class="warning-box">
+        Website ini hanya sebagai alat bantu sederhana dan bukan pengganti bantuan profesional.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SeaMind © 2026 | Mental Health Support for Seafarers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
